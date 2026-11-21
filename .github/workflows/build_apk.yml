@@ -30,7 +30,19 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          gradle assembleDebug --stacktrace --console=plain --no-daemon
+          gradle assembleDebug --stacktrace --console=plain --no-daemon 2>&1 | tee build_log.txt
+
+      - name: Publish Build Log to Summary
+        if: always()
+        run: |
+          echo "## 📋 Log Chi Tiết Quá Trình Build" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          if [ -f build_log.txt ]; then
+            tail -n 150 build_log.txt >> $GITHUB_STEP_SUMMARY
+          else
+            echo "Không có file build_log.txt" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Generate OTA Release Files
         run: |
