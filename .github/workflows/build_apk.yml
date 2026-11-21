@@ -47,7 +47,7 @@ jobs:
       - name: Generate OTA Release Files
         run: |
           mkdir -p dist
-          APK_FILE=$(find . -name "*.apk" | head -n 1)
+          APK_FILE=$(find . -type f -name "*.apk" | head -n 1)
           if [ -n "$APK_FILE" ] && [ -f "$APK_FILE" ]; then
             echo "Tim thay file APK tai: $APK_FILE"
             cp "$APK_FILE" dist/iptv-player.apk
@@ -56,15 +56,7 @@ jobs:
             VERSION_CODE=$(grep "versionCode =" app/build.gradle.kts | head -n 1 | awk '{print $3}')
             VERSION_NAME=$(grep "versionName =" app/build.gradle.kts | head -n 1 | awk '{print $3}' | tr -d '"')
             
-            cat <<EOF > dist/version.json
-          {
-            "versionCode": ${VERSION_CODE:-1},
-            "versionName": "${VERSION_NAME:-1.0.0}",
-            "apkUrl": "https://raw.githubusercontent.com/${{ github.repository }}/main/dist/iptv-player.apk",
-            "sha256": "$SHA256",
-            "changeLog": "Bản phát hành tự động qua GitHub Actions CI/CD"
-          }
-          EOF
+            printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apkUrl": "https://raw.githubusercontent.com/%s/main/dist/iptv-player.apk",\n  "sha256": "%s",\n  "changeLog": "Bản phát hành tự động qua GitHub Actions CI/CD"\n}\n' "${VERSION_CODE:-1}" "${VERSION_NAME:-1.0.0}" "${{ github.repository }}" "$SHA256" > dist/version.json
             echo "Da tao thanh cong dist/version.json voi SHA-256: $SHA256"
           else
             echo "Khong tim thay APK trong toan bo thu muc!"
