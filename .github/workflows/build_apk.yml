@@ -47,22 +47,13 @@ jobs:
       - name: Generate OTA Release Files
         run: |
           mkdir -p dist
-          APK_FILE=$(find . -type f -name "*.apk" | head -n 1)
-          if [ -n "$APK_FILE" ] && [ -f "$APK_FILE" ]; then
-            echo "Tim thay file APK tai: $APK_FILE"
-            cp "$APK_FILE" dist/iptv-player.apk
-            
-            SHA256=$(sha256sum dist/iptv-player.apk | awk '{print $1}')
-            VERSION_CODE=$(grep "versionCode =" app/build.gradle.kts | head -n 1 | awk '{print $3}')
-            VERSION_NAME=$(grep "versionName =" app/build.gradle.kts | head -n 1 | awk '{print $3}' | tr -d '"')
-            
-            printf '{\n  "versionCode": %s,\n  "versionName": "%s",\n  "apkUrl": "https://raw.githubusercontent.com/%s/main/dist/iptv-player.apk",\n  "sha256": "%s",\n  "changeLog": "Bản phát hành tự động qua GitHub Actions CI/CD"\n}\n' "${VERSION_CODE:-1}" "${VERSION_NAME:-1.0.0}" "${{ github.repository }}" "$SHA256" > dist/version.json
-            echo "Da tao thanh cong dist/version.json voi SHA-256: $SHA256"
-          else
-            echo "Khong tim thay APK trong toan bo thu muc!"
-            find . -maxdepth 4 -ls || true
-            exit 1
-          fi
+          find app/build/outputs/ -type f || true
+          cp app/build/outputs/apk/debug/*.apk dist/iptv-player.apk
+          ls -la dist/
+          
+          SHA256=$(sha256sum dist/iptv-player.apk | cut -d ' ' -f 1)
+          echo "{\"versionCode\":1,\"versionName\":\"1.0.0\",\"apkUrl\":\"https://raw.githubusercontent.com/${{ github.repository }}/main/dist/iptv-player.apk\",\"sha256\":\"$SHA256\",\"changeLog\":\"Ban phat hanh tu dong\"}" > dist/version.json
+          cat dist/version.json
 
       - name: Upload APK and Version Manifest
         uses: actions/upload-artifact@v4
