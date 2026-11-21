@@ -33,9 +33,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var channelRepo: ChannelRepository
     private lateinit var updater: OtaUpdater
 
-    // URLs can be hosted on your GitHub repository
-    private val remoteM3uUrl = "https://raw.githubusercontent.com/your-username/iptv-config/main/playlist.m3u"
-    private val versionJsonUrl = "https://raw.githubusercontent.com/your-username/iptv-config/main/version.json"
+    // URLs hosted on your GitHub repository (NHA)
+    private val remoteM3uUrl = "https://raw.githubusercontent.com/keomut2013/NHA/master/config_example/playlist.m3u"
+    private val versionJsonUrl = "https://raw.githubusercontent.com/keomut2013/NHA/master/dist/version.json"
 
     private var channelList: List<Channel> = emptyList()
 

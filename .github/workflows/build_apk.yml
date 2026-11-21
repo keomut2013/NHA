@@ -30,7 +30,7 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          gradle clean assembleDebug --stacktrace --refresh-dependencies --console=plain --no-daemon
+          gradle assembleDebug --stacktrace --console=plain --no-daemon
 
       - name: Generate OTA Release Files
         run: |

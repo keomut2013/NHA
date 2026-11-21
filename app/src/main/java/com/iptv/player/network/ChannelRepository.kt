@@ -46,12 +46,31 @@ class ChannelRepository(private val context: Context) {
                 return@withContext M3uParser.parse(cachedContent)
             }
 
-            // 3. Fallback default channels
+            // 3. Fallback to bundled assets/m3u.txt (original GetOut channel list)
+            try {
+                context.assets.open("m3u.txt").bufferedReader().use { reader ->
+                    val content = reader.readText()
+                    if (content.isNotEmpty()) {
+                        return@withContext M3uParser.parse(content)
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            // 4. Fallback emergency channels
             return@withContext listOf(
                 Channel(
-                    name = "VTV3 HD (Mặc Định)",
-                    streamUrl = "http://42.1.99.192:8080/secureVhost/vtv3.flv?token=vtv_secret_20260706",
-                    group = "VTV"
+                    name = "VTV1 HD (Dự phòng)",
+                    streamUrl = "http://cvtv.xyz:3000/mytv.m3u8?id=210",
+                    group = "VTV",
+                    logoUrl = "https://i.ytimg.com/vi/4jr8Y13NSME/maxresdefault.jpg"
+                ),
+                Channel(
+                    name = "VTV3 HD (Dự phòng)",
+                    streamUrl = "http://cvtv.xyz:3000/mytv.m3u8?id=211",
+                    group = "VTV",
+                    logoUrl = "https://i.ytimg.com/vi/4jr8Y13NSME/maxresdefault.jpg"
                 )
             )
         }
