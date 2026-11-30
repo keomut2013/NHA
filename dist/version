@@ -1,0 +1,8 @@
+{
+  "confirm": true,
+  "versionCode": 14,
+  "versionName": "1.0.0-FIX",
+  "apkUrl": "https://raw.githubusercontent.com/keomut2013/NHA/master/dist/iptv-player.apk",
+  "sign": "U2FsdGVkX18RNsQqKybd5yQWBPipklcyRE96Lx2ockYSmz1hkveDXR3MgzCazPFMYevrDliwf61T3Hz5ZuukCTGUJxXOiSWBgcDsX0/9OsoaWaLG+Ih02T+g/S2dKpL6",
+  "log": "+ Da bo hoan toan co che khoa kenh / donate.\n+ Tu dong nhan kenh moi nhat.\n+ He thong on dinh cho Android TV Box."
+}
