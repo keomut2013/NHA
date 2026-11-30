@@ -1,5 +1,14 @@
 [
   {
+    "url": "https://raw.githubusercontent.com/leeshin5757/getout/main/module/s8.dex",
+    "status": true,
+    "version": 2,
+    "name": "S8",
+    "className": "S8TV",
+    "type": "Sport",
+    "sha256": "E236E31632701C25E90CE735186A24D9774F835C7891B6A53E6BE821A4D610C5"
+  },
+  {
     "url": "https://raw.githubusercontent.com/leeshin5757/getout/main/module/cola.dex",
     "status": true,
     "version": 1,
@@ -106,15 +115,6 @@
     "className": "SaoKe",
     "type": "Sport",
     "sha256": "0F563E90A9B11734B547B5C3D37FAB8CE0684B56AD19F8B31FE2F2A8D3BCDC8B"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/leeshin5757/getout/main/module/s8.dex",
-    "status": true,
-    "version": 2,
-    "name": "S8",
-    "className": "S8TV",
-    "type": "Sport",
-    "sha256": "E236E31632701C25E90CE735186A24D9774F835C7891B6A53E6BE821A4D610C5"
   },
   {
     "url": "https://raw.githubusercontent.com/leeshin5757/getout/main/module/vsc.dex",
